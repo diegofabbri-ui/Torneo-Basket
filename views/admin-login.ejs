@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Torneo dei Campioni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <%- include('partials/navbar') %>
+
+    <main class="flex-grow flex items-center justify-center py-12 px-6">
+        <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-sm border-t-4 border-gray-800">
+            <h2 class="text-2xl font-bold mb-6 text-center">Login Amministratore</h2>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/admin/login" method="POST" class="space-y-4">
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="password" name="password" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm border p-2 focus:ring-gray-500 focus:border-gray-500">
+                </div>
+                <button type="submit" class="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-2 px-4 rounded transition">Accedi</button>
+            </form>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

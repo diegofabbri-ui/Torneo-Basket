@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneo dei Campioni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-pattern {
+            background-image: url('https://images.unsplash.com/photo-1518605368461-1e1282281119?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <%- include('partials/navbar') %>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="hero-pattern relative text-white py-32">
+            <div class="absolute inset-0 bg-black opacity-60"></div>
+            <div class="relative container mx-auto px-6 text-center z-10">
+                <h1 class="text-5xl font-extrabold mb-4 uppercase tracking-wider text-green-400">Il Torneo dei Campioni</h1>
+                <p class="text-xl mb-8 font-light max-w-2xl mx-auto">Iscrivi la tua squadra al torneo più prestigioso dell'anno. Sfida i migliori, scala la classifica e vinci fantastici premi in denaro.</p>
+                <a href="/register" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 shadow-lg inline-block">Iscrivi la tua squadra</a>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="container mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-green-500">
+                    <div class="text-green-500 mb-4">
+                        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Premi Incredibili</h3>
+                    <p class="text-gray-600">Le prime 3 squadre classificate vinceranno un importante montepremi in denaro! Mostra il tuo talento e porta a casa il premio.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-blue-500">
+                    <div class="text-blue-500 mb-4">
+                        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Quota di Iscrizione</h3>
+                    <p class="text-gray-600">L'iscrizione ha un costo fisso per squadra. Una volta registrati, riceverete via email le istruzioni per completare il pagamento.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-red-500">
+                    <div class="text-red-500 mb-4">
+                        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Sfida le Migliori</h3>
+                    <p class="text-gray-600">Solo le squadre più forti del mondo partecipano. Entra in campo, dimostra chi sei e scala la classifica globale del torneo.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>
