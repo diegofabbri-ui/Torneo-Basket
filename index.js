@@ -37,25 +37,23 @@ app.post('/register', (req, res) => {
         return res.render('register', { error: 'Tutti i campi sono obbligatori.' });
     }
 
-    const query = `INSERT INTO teams (name, coach, email) VALUES (?, ?, ?)`;
-    db.run(query, [name, coach, email], function(err) {
-        if (err) {
-            console.error('Error inserting team:', err.message);
-            return res.render('register', { error: 'Errore interno del server riprova più tardi.' });
-        }
+    try {
+        db.insertTeam(name, coach, email);
         res.render('register', { success: true });
-    });
+    } catch (err) {
+        console.error('Error inserting team:', err.message);
+        res.render('register', { error: 'Errore interno del server riprova più tardi.' });
+    }
 });
 
 app.get('/standings', (req, res) => {
-    const query = `SELECT * FROM teams ORDER BY score DESC, id ASC`;
-    db.all(query, [], (err, rows) => {
-        if (err) {
-            console.error('Error fetching teams:', err.message);
-            return res.render('standings', { teams: [] });
-        }
-        res.render('standings', { teams: rows });
-    });
+    try {
+        const teams = db.getAllTeams();
+        res.render('standings', { teams });
+    } catch (err) {
+        console.error('Error fetching teams:', err.message);
+        res.render('standings', { teams: [] });
+    }
 });
 
 // Admin Authentication Middleware
@@ -94,26 +92,25 @@ app.get('/admin/logout', (req, res) => {
 });
 
 app.get('/admin/dashboard', requireAuth, (req, res) => {
-    const query = `SELECT * FROM teams ORDER BY id DESC`;
-    db.all(query, [], (err, rows) => {
-        if (err) {
-            console.error('Error fetching teams for admin:', err.message);
-            return res.render('admin-dashboard', { teams: [] });
-        }
-        res.render('admin-dashboard', { teams: rows });
-    });
+    try {
+        const teams = db.getAdminTeams();
+        res.render('admin-dashboard', { teams });
+    } catch (err) {
+        console.error('Error fetching teams for admin:', err.message);
+        res.render('admin-dashboard', { teams: [] });
+    }
 });
 
 app.post('/admin/update-score', requireAuth, (req, res) => {
     const { teamId, newScore } = req.body;
-    const query = `UPDATE teams SET score = ? WHERE id = ?`;
 
-    db.run(query, [newScore, teamId], function(err) {
-        if (err) {
-            console.error('Error updating score:', err.message);
-        }
-        res.redirect('/admin/dashboard');
-    });
+    try {
+        db.updateScore(teamId, newScore);
+    } catch (err) {
+        console.error('Error updating score:', err.message);
+    }
+
+    res.redirect('/admin/dashboard');
 });
 
 // Start server for local development only

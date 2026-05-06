@@ -1,0 +1,13 @@
+{
+  "teams": [
+    {
+      "id": 1,
+      "name": "Test Squad",
+      "coach": "John Doe",
+      "email": "test@test.com",
+      "score": 0,
+      "registration_date": "2026-05-06T20:07:47.871Z"
+    }
+  ],
+  "nextId": 2
+}
