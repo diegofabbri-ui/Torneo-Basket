@@ -74,6 +74,12 @@ app.get('/admin/login', (req, res) => {
 
 app.post('/admin/login', (req, res) => {
     const { password } = req.body;
+
+    // Prevent login if ADMIN_PASSWORD is not set or empty in the environment
+    if (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.trim() === '') {
+         return res.render('admin-login', { error: 'Configurazione server mancante. Contatta l\'amministratore.' });
+    }
+
     if (password === process.env.ADMIN_PASSWORD) {
         req.session.isAdmin = true;
         res.redirect('/admin/dashboard');
@@ -110,7 +116,12 @@ app.post('/admin/update-score', requireAuth, (req, res) => {
     });
 });
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-});
+// Start server for local development only
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
+    });
+}
+
+// Export the app for Vercel
+module.exports = app;
